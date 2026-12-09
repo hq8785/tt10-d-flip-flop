@@ -1,20 +1,34 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+This project implements a rising-edge D flip-flop using
+Verilog HDL and the Tiny Tapeout ASIC design flow.
+
+The D flip-flop stores one bit of data. The output Q
+captures the input D on the rising edge of the clock
+and retains its value until the next rising edge.
+
+An active-low asynchronous reset clears Q to zero.
 
 ## How to test
 
-Explain how to use your project
+Apply the following conditions and verify the output.
+
+| Reset_n | Clock | D | Q |
+|---------|-------|---|---|
+| 0 | Any | X | 0 |
+| 1 | Rising edge | 0 | 0 |
+| 1 | Rising edge | 1 | 1 |
+| 1 | No rising edge | X | Previous Q |
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None.
+
+## Pinout
+
+| Pin | Function |
+|-----|----------|
+| ui_in[0] | Data input (D) |
+| uo_out[0] | Output (Q) |
+| clk | Clock |
+| rst_n | Active-low reset |
